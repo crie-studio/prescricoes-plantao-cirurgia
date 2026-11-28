@@ -11,6 +11,6 @@ Extensão do Chrome (painel lateral) para o plantão de cirurgia: escolha o quad
 ## Arquivos
 
 - **Página web:** `index.html` e os arquivos `.js`/`.css` da raiz.
-- **Extensão do Chrome:** pasta `extensao/`. O pacote pronto fica em `dist/condutas-receitas-extensao.zip`; as instruções de instalação estão em `extensao/LEIA-ME.txt`.
+- **Extensão do Chrome:** pasta `extensao/`. Página de download: `pagina-download/index.html` (publicada em https://claude.ai/artifact/NACiPuLs8SAzdGo4wGvSXa). O pacote pronto fica em `dist/condutas-receitas-extensao.zip`; as instruções de instalação estão em `extensao/LEIA-ME.txt`.
 - Dados para editar: `data-meds.js` (remédios e doses) e `data-quadros.js` (condutas, orientações e quadros).
 - Depois de mudar os arquivos da raiz, rode `scripts/build-extensao.sh` para atualizar a extensão e o `.zip`.

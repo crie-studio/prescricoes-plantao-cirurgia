@@ -1,0 +1,117 @@
+<title>Extensão Condutas e Receitas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: uma coluna estreita — cartão escuro de download em cima, passos de instalação embaixo (mesmo molde da página do Exame Físico, em azul) */
+:root {
+  --bg: #e9edf3; --tile: #ffffff; --tile-2: #dfe5ee; --ink: #0f1a2b; --muted: #56627a; --line: #cfd8e5;
+  --accent: #1d4fb8; --hero: #111d33; --hero-ink: #e8eef9; --hero-muted: #9aabc9; --glyph: #8db8ff; --paper: #e3ecff;
+  --warn-soft: #fdf3d8; --warn-text: #855c00;
+  --disp: 'Bricolage Grotesque', 'Instrument Sans', system-ui, sans-serif;
+  --ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f18; --tile: #131a26; --tile-2: #1b2433; --ink: #e3e9f3; --muted: #93a0b8; --line: #263246;
+    --accent: #7ea8ff; --hero: #0f1f3d; --hero-ink: #e6edf9; --hero-muted: #8fa3c6; --glyph: #8db8ff; --paper: #e3ecff;
+    --warn-soft: #2f250f; --warn-text: #f3c75e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f18; --tile: #131a26; --tile-2: #1b2433; --ink: #e3e9f3; --muted: #93a0b8; --line: #263246;
+  --accent: #7ea8ff; --hero: #0f1f3d; --hero-ink: #e6edf9; --hero-muted: #8fa3c6; --glyph: #8db8ff; --paper: #e3ecff;
+  --warn-soft: #2f250f; --warn-text: #f3c75e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--ui); font-size: 15.5px; line-height: 1.5; }
+.wrap {
+  max-width: 720px; margin: 0 auto; display: grid; gap: 14px; padding-block: 32px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card { min-width: 0; background: var(--tile); border: 1px solid var(--line); border-radius: 22px; padding: 22px 24px; }
+.dl { background: var(--hero); color: var(--hero-ink); border-color: var(--hero); display: grid; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand svg { flex: 0 0 auto; }
+.eyebrow { margin: 0; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--glyph); }
+h1 { margin: 2px 0 0; font-family: var(--disp); font-size: clamp(24px, 4vw, 32px); font-weight: 700; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 0; color: var(--hero-muted); max-width: 58ch; }
+.btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 18px 20px; font: inherit; font-family: var(--disp); font-size: 21px; font-weight: 600; text-align: left;
+  border: 0; border-radius: 16px; background: var(--glyph); color: var(--hero); cursor: pointer; text-decoration: none;
+}
+.btn small { font-family: var(--ui); font-size: 13px; font-weight: 600; opacity: .75; white-space: nowrap; }
+.btn:hover { filter: brightness(1.06); }
+.status { margin: 0; font-size: 14px; color: var(--hero-muted); }
+.steps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.steps li { padding: 5px 11px; border-radius: 99px; background: rgb(255 255 255 / .08); color: var(--hero-ink); font-size: 13px; font-weight: 600; }
+.note { background: var(--warn-soft); color: var(--warn-text); border-color: transparent; font-size: 14.5px; }
+.note p { margin: 0; }
+h2 { margin: 0 0 10px; font-family: var(--disp); font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+ol { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 12px; }
+ol li { counter-increment: s; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; align-items: start; }
+ol li::before { content: counter(s); width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--tile-2); font-weight: 700; font-size: 13px; color: var(--accent); }
+code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 13.5px; padding: 1px 6px; border-radius: 6px; background: var(--tile-2); overflow-wrap: anywhere; }
+.copy { margin-left: 6px; padding: 2px 8px; font: inherit; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); border-radius: 8px; background: var(--tile); color: var(--accent); cursor: pointer; }
+ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; color: var(--muted); }
+ul b { color: var(--ink); }
+p.small { margin: 0; color: var(--muted); font-size: 14px; }
+</style>
+
+<main class="wrap">
+  <section class="card dl" aria-labelledby="t">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#1d4fb8"></rect>
+        <rect x="30" y="18" width="68" height="92" rx="11" fill="var(--paper)"></rect>
+        <text x="64" y="66" text-anchor="middle" font-family="Bricolage Grotesque, Instrument Sans, sans-serif" font-weight="800" font-size="40" fill="#111d33">Rx</text>
+        <rect x="42" y="78" width="44" height="7" rx="3.5" fill="#8db8ff"></rect><rect x="42" y="91" width="30" height="7" rx="3.5" fill="#8db8ff"></rect></svg>
+      <div><p class="eyebrow">Extensão do Google Chrome · versão 1.0.0</p><h1 id="t">Condutas e Receitas do Plantão</h1></div>
+    </div>
+    <p class="lede">Escolha o quadro e, em poucos toques, saem a conduta para o prontuário, a receita para casa e as orientações ao paciente. Abre no painel lateral, funciona sem internet e não envia nada para lugar nenhum.</p>
+    <ul class="steps" aria-label="Etapas"><li>Paciente</li><li>Conduta</li><li>Receita</li><li>Orientações</li><li>Texto copiado</li></ul>
+    <a class="btn" id="dl" href="https://github.com/crie-studio/prescricoes-plantao-cirurgia/raw/claude/vibrant-meitner-xi8gf2/dist/condutas-receitas-extensao.zip" target="_blank" rel="noopener"><span>Baixar a extensão</span><small>.zip · 182 KB</small></a>
+    <p class="status">Se o download não começar, abra o link num navegador fora do app.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h-inst">
+    <h2 id="h-inst">Como instalar (uma vez só)</h2>
+    <ol>
+      <li><span>Descompacte o <code>.zip</code> numa pasta fixa, por exemplo <code>Documentos\condutas-receitas</code>. Não apague nem mova essa pasta depois: o Chrome usa os arquivos dela.</span></li>
+      <li><span>No Chrome, abra o endereço <code id="url">chrome://extensions</code><button class="copy" id="cp" type="button">Copiar</button></span></li>
+      <li><span>Ligue o <b>Modo do desenvolvedor</b>, no canto superior direito.</span></li>
+      <li><span>Clique em <b>Carregar sem compactação</b> e escolha a pasta do passo 1 (a que tem o <code>manifest.json</code>).</span></li>
+      <li><span>No ícone de quebra-cabeça da barra do Chrome, fixe o <b>Condutas e Receitas do Plantão</b> com o alfinete.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="h-uso">
+    <h2 id="h-uso">No dia a dia</h2>
+    <ul>
+      <li>Clique no ícone azul <b>Rx</b> ou use <code>Alt+Shift+R</code> para abrir o painel.</li>
+      <li>Cada etapa já vem com o padrão do quadro: se estiver bom, aperte <code>Enter</code> para seguir.</li>
+      <li>Marque as alergias na primeira etapa (dipirona, anti-inflamatório, penicilina, sulfa, gestante): a receita troca os remédios sozinha e avisa.</li>
+      <li>O texto final vai direto para a área de transferência: é só colar com <code>Ctrl+V</code> no prontuário.</li>
+      <li><b>Imprimir receita</b> abre uma aba com a receita em A4: 2 vias quando tem antibiótico, receituário de controle especial para tramadol e codeína, e a folha de orientações.</li>
+    </ul>
+  </section>
+
+  <section class="card note" aria-label="Aviso">
+    <p>As doses são para adultos e servem de ponto de partida. Confira a conduta e a receita antes de assinar.</p>
+  </section>
+
+  <p class="small">Se o Modo do desenvolvedor estiver bloqueado no computador, peça à TI para liberar a extensão. Ela só pede acesso ao painel lateral e à área de transferência, e não lê os sites abertos.</p>
+</main>
+
+<script>
+document.getElementById('cp').addEventListener('click', e => {
+  const el = document.getElementById('url'), t = el.textContent;
+  const done = ok => {
+    e.target.textContent = ok ? 'Copiado' : 'Selecione e copie';
+    if (!ok) { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  };
+  try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (x) { done(false); }
+});
+</script>
