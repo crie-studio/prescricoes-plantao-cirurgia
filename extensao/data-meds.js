@@ -1,22 +1,12 @@
 /* Condutas e Receitas — catálogo de remédios (doses para adultos; revise antes de usar)
-   n: nome curto · sub: linha de apoio no catálogo · cat: grupo do catálogo
-   tags: o que cada restrição bloqueia (dip, aine, pen, sulfa, gest) · atb: antimicrobiano · ctrl: receita de controle especial
+   n: nome curto · k: nomes comerciais (só para a busca) · ctrl: receita de controle especial
+   (sub, cat, tags, atb e alt são informativos e não mudam o texto)
    via: oral | topico | externo · fr: intervalo em horas · prn: texto do "se necessário" (prnOff: começa desligado)
-   dias: duração padrão · when: complemento depois do intervalo · note: frase extra · alt: substitutos quando bloqueado
-   k: palavras extras para a busca (nomes comerciais) · pos: posologia fixa (sem ajuste de intervalo/duração) · qty: quantidade fixa ('' = sem quantidade)
+   dias: duração padrão · when: complemento depois do intervalo · note: frase extra · pos: posologia fixa (sem ajuste de intervalo/duração) · qty: quantidade fixa ('' = sem quantidade)
    ap: apresentações; cada uma herda os campos do remédio e pode sobrescrever qualquer um (nm = nome que vai na receita). */
 
 const U = { comp: ['comprimido', 'comprimidos'], caps: ['cápsula', 'cápsulas'], gota: ['gota', 'gotas'], ml: ['mL', 'mL'] };
 
-const MED_CATS = [
-  ['dor', 'Analgesia e anti-inflamatórios'],
-  ['opi', 'Opioides · controle especial'],
-  ['gi', 'Cólica, náusea e estômago'],
-  ['atb', 'Antibióticos'],
-  ['int', 'Intestino'],
-  ['proc', 'Proctologia'],
-  ['pele', 'Pele e feridas']
-];
 
 const MEDS = {
   dip: { k: 'novalgina', n: 'Dipirona', cat: 'dor', sub: 'Analgésico e antitérmico', tags: ['dip'], fr: 6, prn: 'se dor ou febre', alt: ['para'], ap: [
@@ -102,12 +92,3 @@ const MEDS = {
     { id: 'p', l: 'Pomada', nm: 'Sulfato de neomicina 5 mg/g + bacitracina zíncica 250 UI/g pomada', qty: '1 tubo',
       pos: 'Aplicar uma camada fina sobre os pontos, 2 vezes ao dia, após a limpeza, por 7 dias.' }] }
 };
-
-/* Restrições do paciente: cada uma bloqueia os remédios com a tag de mesmo id */
-const RESTR = [
-  { id: 'dip', l: 'Alergia a dipirona', sub: 'Troca por paracetamol', w: 'alergia a dipirona' },
-  { id: 'aine', l: 'Sem anti-inflamatório', sub: 'Alergia, DRC, úlcera ou anticoagulado', w: 'sem anti-inflamatório' },
-  { id: 'pen', l: 'Alergia a penicilina', sub: 'Evita também a cefalexina', w: 'alergia a penicilina' },
-  { id: 'sulfa', l: 'Alergia a sulfa', sub: 'Sulfametoxazol e sulfadiazina', w: 'alergia a sulfa' },
-  { id: 'gest', l: 'Gestante', sub: 'Evita anti-inflamatório, quinolona e sulfa', w: 'gestante' }
-];

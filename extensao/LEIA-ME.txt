@@ -8,16 +8,15 @@ Como instalar (uma vez só):
 4. Clique em "Carregar sem compactação" e escolha a pasta do passo 1 (a que tem o manifest.json).
 5. Clique no ícone de quebra-cabeça da barra do Chrome e fixe "Condutas e Receitas do Plantão" (alfinete).
 
+Para atualizar: baixe o .zip novo, substitua os arquivos da pasta e clique na seta de recarregar
+da extensão em chrome://extensions.
+
 Como usar:
-- Clique no ícone azul "Rx" (ou Alt+Shift+R): o painel abre à direita da tela e continua aberto ao trocar de aba.
-- Escolha o quadro. Cada etapa já vem com o padrão do quadro: Paciente (alergias) > Conduta > Receita > Orientações.
-- Enter avança quando o padrão está bom. No final, o texto vai direto para a área de transferência: é só colar (Ctrl+V).
-- "Imprimir receita" abre uma aba com a receita em A4 (2 vias quando tem antibiótico ou remédio controlado) e as orientações.
-- Nome do médico, CRM e serviço ficam salvos só neste computador. O nome do paciente não fica salvo.
+- Clique no ícone azul "Rx" (ou Alt+Shift+R): o painel abre à direita da tela.
+- Escolha o quadro ou a queixa (ou digite na busca e aperte Enter).
+- O texto da receita aparece já copiado: é só colar (Ctrl+V). Dá para editar antes de copiar de novo.
+- "Com orientações" acrescenta os cuidados e os sinais de alarme no fim do texto.
 
 Atenção: as doses são para adultos e servem de ponto de partida. Confira tudo antes de assinar.
 
 Privacidade: funciona sem internet, não lê as páginas abertas e não envia nada para lugar nenhum.
-
-Se o "Modo do desenvolvedor" estiver bloqueado no computador do trabalho, peça à TI para liberar
-esta extensão (ela não pede acesso a sites, só ao painel lateral e à área de transferência).
