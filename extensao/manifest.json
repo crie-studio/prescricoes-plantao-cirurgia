@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Condutas e Receitas do Plantão",
   "short_name": "Condutas e Receitas",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Escolha o quadro ou a queixa, ajuste alergias e remédios (com indicação do SUS) e copie o texto da receita para casa.",
   "minimum_chrome_version": "116",
   "permissions": ["sidePanel", "clipboardWrite"],
