@@ -4,7 +4,8 @@
    via: oral | topico | externo · fr: intervalo em horas · prn: texto do "se necessário" · dias: duração padrão
    when: complemento depois do intervalo · note: frase extra · pos: posologia fixa · qty: quantidade fixa ('' = sem quantidade)
    ap: apresentações; cada uma herda os campos do remédio e pode sobrescrever qualquer um (nm = nome que vai na receita)
-   sus: a apresentação está na RENAME, a lista nacional do SUS (a disponibilidade na farmácia varia por município) */
+   sus: true = está na RENAME 2024 (componente básico; a farmácia de cada município pode não ter) · 'esp' = só no componente especializado
+   (conferido na RENAME 2024, 1ª edição, Portaria GM/MS nº 6.324/2024) */
 
 const U = { comp: ['comprimido', 'comprimidos'], caps: ['cápsula', 'cápsulas'], gota: ['gota', 'gotas'], ml: ['mL', 'mL'] };
 
@@ -27,13 +28,13 @@ const MEDS = {
   tram: { k: 'tramal', n: 'Tramadol', ctrl: true, fr: 8, dias: 5, prn: 'se dor forte', ap: [
     { id: '50', l: '50 mg', nm: 'Cloridrato de tramadol 50 mg', u: U.caps, q: 1 }] },
   codeina: { k: 'codein', n: 'Codeína', ctrl: true, fr: 6, dias: 5, prn: 'se dor forte', ap: [
-    { id: '30', l: '30 mg', nm: 'Fosfato de codeína 30 mg', u: U.comp, q: 1, sus: true }] },
+    { id: '30', l: '30 mg', nm: 'Fosfato de codeína 30 mg', u: U.comp, q: 1, sus: 'esp' }] },
   cod: { k: 'tylex', n: 'Paracetamol + codeína', ctrl: true, fr: 6, dias: 5, prn: 'se dor forte',
     note: 'Já contém paracetamol: não tome junto com outro remédio que tenha paracetamol.', ap: [
     { id: '30', l: '500 + 30 mg', nm: 'Paracetamol 500 mg + fosfato de codeína 30 mg', u: U.comp, q: 1 }] },
 
   escop: { k: 'buscopan hioscina', n: 'Escopolamina', fr: 8, prn: 'se cólica', ap: [
-    { id: '10', l: '10 mg', nm: 'Butilbrometo de escopolamina 10 mg', u: U.comp, q: 1, sus: true },
+    { id: '10', l: '10 mg', nm: 'Butilbrometo de escopolamina 10 mg', u: U.comp, q: 1 },
     { id: 'dip', l: '+ dipirona', nm: 'Butilbrometo de escopolamina 10 mg + dipirona 250 mg', u: U.comp, q: 1, fr: 6, prn: 'se dor ou cólica', tags: ['dip'] }] },
   simet: { k: 'luftal dimeticona', n: 'Simeticona', fr: 8, prn: 'se gases ou estufamento', ap: [
     { id: '40', l: '40 mg', nm: 'Simeticona 40 mg', u: U.comp, q: 1 }] },
@@ -41,7 +42,7 @@ const MEDS = {
     { id: '20', l: '20 mg', nm: 'Omeprazol 20 mg', u: U.caps, q: 1, sus: true },
     { id: '40', l: '40 mg', nm: 'Omeprazol 40 mg', u: U.caps, q: 1 }] },
   ondan: { k: 'vonau zofran', n: 'Ondansetrona', fr: 8, prn: 'se náusea ou vômito', ap: [
-    { id: '8odt', l: '8 mg sublingual', nm: 'Ondansetrona 8 mg comprimido orodispersível', u: U.comp, q: 1, verb: 'Dissolver', vt: 'sobre a língua' },
+    { id: '8odt', l: '8 mg sublingual', nm: 'Ondansetrona 8 mg comprimido orodispersível', u: U.comp, q: 1, verb: 'Dissolver', vt: 'sobre a língua', sus: true },
     { id: '8', l: '8 mg comprimido', nm: 'Cloridrato de ondansetrona 8 mg', u: U.comp, q: 1, sus: true },
     { id: '4', l: '4 mg comprimido', nm: 'Cloridrato de ondansetrona 4 mg', u: U.comp, q: 1, sus: true }] },
   metoc: { k: 'plasil', n: 'Metoclopramida', fr: 8, prn: 'se náusea ou vômito', ap: [
@@ -70,8 +71,12 @@ const MEDS = {
     { id: 's', l: 'Sachê', nm: 'Macrogol 3350 + eletrólitos, pó para solução oral (sachê)', qty: '1 caixa',
       pos: 'Dissolver 1 sachê em 125 mL de água e tomar 1 a 2 vezes ao dia, até as fezes ficarem pastosas.' }] },
   psyl: { k: 'metamucil fibra', n: 'Psyllium', ap: [
-    { id: 's', l: 'Sachê', nm: 'Psyllium (Plantago ovata) pó, sachê', qty: '1 caixa',
+    { id: 's', l: 'Sachê', nm: 'Psyllium (Plantago ovata) pó, sachê', qty: '1 caixa', sus: true,
       pos: 'Dissolver 1 sachê em 1 copo (200 mL) de água e tomar em seguida, 1 a 2 vezes ao dia. Beba bastante água ao longo do dia.' }] },
+
+  oleo: { k: 'nujol laxante', n: 'Óleo mineral', ap: [
+    { id: 'o', l: 'Frasco', nm: 'Óleo mineral', qty: '1 frasco', sus: true,
+      pos: 'Tomar 1 colher de sopa (15 mL) à noite, longe das refeições. Não usar deitado nem em quem engasga com facilidade.' }] },
 
   banho: { k: 'assento', n: 'Banho de assento', via: 'externo', nomed: true, ap: [
     { id: 'a', l: 'Água morna', nm: 'Banho de assento com água morna', qty: '',
@@ -95,7 +100,7 @@ const MEDS = {
     { id: 'c', l: '1% creme', nm: 'Sulfadiazina de prata 1% creme', qty: '1 tubo', sus: true,
       pos: 'Lavar a queimadura com água e sabão neutro, aplicar uma camada fina do creme e cobrir com gaze, 1 vez ao dia.' }] },
   neob: { k: 'nebacetin', n: 'Neomicina + bacitracina', via: 'topico', ap: [
-    { id: 'p', l: 'Pomada', nm: 'Sulfato de neomicina 5 mg/g + bacitracina zíncica 250 UI/g pomada', qty: '1 tubo', sus: true,
+    { id: 'p', l: 'Pomada', nm: 'Sulfato de neomicina 5 mg/g + bacitracina zíncica 250 UI/g pomada', qty: '1 tubo',
       pos: 'Aplicar uma camada fina sobre os pontos, 2 vezes ao dia, após a limpeza, por 7 dias.' }] }
 };
 
@@ -107,7 +112,7 @@ const CLASSES = [
   { id: 'atb', l: 'Antibiótico', m: ['amoxclav', 'amox', 'cefal', 'clinda', 'cipro', 'metro', 'smx'] },
   { id: 'gi', l: 'Cólica, gases e estômago', m: ['escop', 'simet', 'ome'] },
   { id: 'emes', l: 'Antiemético', one: true, m: ['ondan', 'metoc'] },
-  { id: 'int', l: 'Laxativo e fibra', m: ['lactu', 'macro', 'psyl'] },
+  { id: 'int', l: 'Laxativo e fibra', m: ['lactu', 'psyl', 'oleo', 'macro'] },
   { id: 'proc', l: 'Proctologia', m: ['banho', 'dios', 'polic', 'lido', 'dilt'] },
   { id: 'pele', l: 'Pele e feridas', m: ['sulfa', 'neob'] }
 ];

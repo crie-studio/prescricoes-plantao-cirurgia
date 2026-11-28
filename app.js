@@ -29,13 +29,13 @@ function medP(it) {
 const apTags = (m, a) => (MEDS[m].tags || []).concat(a.tags || []);
 const apBlock = (m, a) => S.allergy.find(x => apTags(m, a).includes(x)) || null;
 const medBlock = m => (MEDS[m].ap.every(a => apBlock(m, a)) ? apBlock(m, MEDS[m].ap[0]) : null);
-const hasSus = m => MEDS[m].ap.some(a => a.sus);
+const susOf = m => (MEDS[m].ap.some(a => a.sus === true) ? true : MEDS[m].ap.some(a => a.sus === 'esp') ? 'esp' : false);
 const isSel = m => S.sel.some(it => it.m === m);
 const specFor = m => (S.q && S.q.rx.find(r => r.m === m)) || { m };
 function pickAp(m, want) {
   const ok = MEDS[m].ap.filter(a => !apBlock(m, a));
   if (!ok.length) return MEDS[m].ap[0].id;
-  if (S.sus) { const s = ok.find(a => a.sus); if (s) return s.id; }
+  if (S.sus) { const s = ok.find(a => a.sus === true); if (s) return s.id; }
   return (ok.find(a => a.id === want) || ok[0]).id;
 }
 function makeItem(m) {
@@ -82,7 +82,7 @@ function toggleAllergy(a) {
 }
 function applySus() {
   S.sel.forEach(it => {
-    const want = S.sus ? (MEDS[it.m].ap.find(a => a.sus && !apBlock(it.m, a)) || {}).id : pickAp(it.m, specFor(it.m).ap);
+    const want = S.sus ? (MEDS[it.m].ap.find(a => a.sus === true && !apBlock(it.m, a)) || {}).id : pickAp(it.m, specFor(it.m).ap);
     if (want && want !== it.ap) setAp(it, want);
   });
 }
@@ -139,7 +139,8 @@ const genText = () => [rxText(), S.ori ? oriText() : ''].filter(Boolean).join('\
 const outText = () => (S.edit != null ? S.edit : genText());
 
 /* ---------- telas ---------- */
-const susTag = on => `<span class="sus ${on ? 'yes' : 'no'}">${on ? 'SUS' : 'fora do SUS'}</span>`;
+const susTag = v => (v === 'esp' ? '<span class="sus esp">SUS só dor crônica</span>'
+  : `<span class="sus ${v ? 'yes' : 'no'}">${v ? 'SUS' : 'fora do SUS'}</span>`);
 function startView() {
   const secs = CATS.map(([cid, title]) => {
     const tiles = QUADROS.filter(q => q.cat === cid).map(q => {
@@ -158,12 +159,12 @@ function classBlock(c) {
   const chips = c.m.map(m => {
     const on = isSel(m), b = medBlock(m);
     return `<button class="chip${on ? ' on' : ''}${b ? ' blocked' : ''}" data-m="${m}" aria-pressed="${on}">
-      <span>${esc(MEDS[m].n)}</span>${b ? '<span class="sus al">alergia</span>' : susTag(hasSus(m))}</button>`;
+      <span>${esc(MEDS[m].n)}</span>${b ? '<span class="sus al">alergia</span>' : MEDS[m].nomed ? '' : susTag(susOf(m))}</button>`;
   }).join('');
   const aps = S.sel.filter(it => CLS[it.m] === c && MEDS[it.m].ap.length > 1).map(it =>
     `<div class="aps"><span class="aps-l">${esc(MEDS[it.m].n)}</span>${MEDS[it.m].ap.map(a => {
       const b = apBlock(it.m, a), on = it.ap === a.id;
-      return `<button class="ap${on ? ' on' : ''}" data-m="${it.m}" data-ap="${a.id}" ${b ? 'disabled' : ''} aria-pressed="${on}">${esc(a.l)}${a.sus ? ' <span class="sus yes">SUS</span>' : ''}</button>`;
+      return `<button class="ap${on ? ' on' : ''}" data-m="${it.m}" data-ap="${a.id}" ${b ? 'disabled' : ''} aria-pressed="${on}">${esc(a.l)}${a.sus === true ? ' <span class="sus yes">SUS</span>' : ''}</button>`;
     }).join('')}</div>`).join('');
   return `<div class="cls"><p class="cls-l">${esc(c.l)}<span>${c.one ? 'um por vez: tocar em outro troca' : 'pode marcar mais de um'}</span></p>
     <div class="chips">${chips}</div>${aps}</div>`;
@@ -185,7 +186,7 @@ function resultView() {
 
     <section class="box"><div class="box-h"><h2 class="box-l">Remédios</h2>
       <button class="chip pref${S.sus ? ' on' : ''}" data-act="sus" aria-pressed="${S.sus}">Preferir versão do SUS</button></div>
-      <p class="legend">${susTag(true)} está na lista nacional do SUS (RENAME); a farmácia de cada município pode não ter. ${susTag(false)} o paciente compra.</p>
+      <p class="legend">${susTag(true)} está na lista nacional do SUS (RENAME 2024); a farmácia de cada município pode não ter. ${susTag(false)} o paciente compra.</p>
       ${vis.map(classBlock).join('')}
       ${hidden || S.more ? `<button class="more" data-act="more">${S.more ? 'Mostrar menos classes' : `Mostrar outras classes (${hidden})`}</button>` : ''}
     </section>

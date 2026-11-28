@@ -88,6 +88,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .sus.yes { background: var(--sus-soft); color: var(--sus); }
 .sus.no { background: var(--nosus-soft); color: var(--nosus); }
 .sus.al { background: var(--al-soft); color: var(--al); }
+.sus.esp { background: var(--warn-soft); color: var(--warn); }
 .aps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-left: 10px; border-left: 2px solid var(--accent-2); }
 .aps-l { font-size: 12.5px; font-weight: 700; color: var(--muted); }
 .ap { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 4px 9px; font: inherit; font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 10px; background: var(--tile-2); color: var(--ink); cursor: pointer; }
