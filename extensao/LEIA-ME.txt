@@ -14,7 +14,9 @@ da extensão em chrome://extensions.
 Como usar:
 - Clique no ícone azul "Rx" (ou Alt+Shift+R): o painel abre à direita da tela.
 - Escolha o quadro ou a queixa (ou digite na busca e aperte Enter).
-- O texto da receita aparece já copiado: é só colar (Ctrl+V). Dá para editar antes de copiar de novo.
+- Marque as alergias e ajuste os remédios por classe (analgésico, anti-inflamatório, antibiótico...):
+  tocar em outro remédio da mesma classe troca pelo similar. A etiqueta SUS mostra o que está na lista do SUS (RENAME).
+- O texto da receita se atualiza e vai copiado a cada mudança: é só colar (Ctrl+V).
 - "Com orientações" acrescenta os cuidados e os sinais de alarme no fim do texto.
 
 Atenção: as doses são para adultos e servem de ponto de partida. Confira tudo antes de assinar.

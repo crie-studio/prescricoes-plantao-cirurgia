@@ -1,5 +1,5 @@
 /* Condutas e Receitas — receitas prontas por quadro ou queixa
-   rx: remédios da receita ('id' do data-meds.js ou ['id', {ap, fr, dias, prn}])
+   rx: remédios que já vêm marcados ('id' do data-meds.js ou ['id', {ap, fr, dias, prn, alt}]; alt = similar na alergia)
    ori: orientações e sinais de alarme que entram quando "Com orientações" está ligado */
 
 const CATS = [
@@ -74,7 +74,7 @@ const QUADROS = [
 /* ---------- alta do PS ---------- */
 { id: 'colica', cat: 'ps', l: 'Cólica biliar', d: 'Colelitíase sintomática', rx: ['dip', 'escop', 'ondan'], ori: ['hipog', 'febre', 'dor', 'vom', 'ict'] },
 { id: 'dorabd', cat: 'ps', l: 'Dor abdominal inespecífica', d: 'Sem sinais de abdome agudo', rx: ['dip', 'escop'], ori: ['leve', 'febre', 'dor', 'vom', 'dist'] },
-{ id: 'divert', cat: 'ps', l: 'Diverticulite não complicada', d: 'Antibiótico e analgesia', rx: ['amoxclav', 'dip'], ori: ['pres', 'antib', 'febre', 'dor', 'vom', 'dist', 'sanganal'] },
+{ id: 'divert', cat: 'ps', l: 'Diverticulite não complicada', d: 'Antibiótico e analgesia', rx: [['amoxclav', { alt: ['cipro', 'metro'] }], 'dip'], ori: ['pres', 'antib', 'febre', 'dor', 'vom', 'dist', 'sanganal'] },
 { id: 'hernia', cat: 'ps', l: 'Hérnia não complicada', d: 'Redutível, aguardando cirurgia', rx: ['dip'], ori: ['esf', 'hern', 'dor', 'vom', 'dist'] },
 { id: 'constip', cat: 'ps', l: 'Constipação / fecaloma', d: 'Laxativo', rx: ['lactu'], ori: ['fibras', 'habito', 'dist', 'vom', 'dor', 'sanganal'] },
 { id: 'contusao', cat: 'ps', l: 'Trauma leve (contusão)', d: 'Exames sem lesões', rx: ['dip'], ori: ['rep', 'gelo', 'dor', 'tont', 'vom', 'dist', 'hemat'] },
@@ -89,7 +89,7 @@ const QUADROS = [
 { id: 'abscesso', cat: 'pele', l: 'Abscesso cutâneo drenado', d: 'Inclui cisto pilonidal', rx: ['dip', 'ibu'], ori: ['ferida', 'curat', 'febre', 'verm', 'dor'] },
 { id: 'celulite', cat: 'pele', l: 'Celulite / erisipela', d: 'Antibiótico oral', rx: ['cefal', 'dip'], ori: ['rep', 'elevar', 'antib', 'febre', 'verm', 'bolha', 'dor'] },
 { id: 'ferimento', cat: 'pele', l: 'Ferimento suturado', d: 'Corto-contuso, sutura no PS', rx: ['dip'], ori: ['seco24', 'ferida', 'curat', 'pontos', 'sol', 'febre', 'secr', 'sang'] },
-{ id: 'mordedura', cat: 'pele', l: 'Mordedura de animal', d: 'Antibiótico profilático', rx: [['amoxclav', { dias: 5 }], 'dip'], ori: ['ferida', 'curat', 'antib', 'vacina', 'animal', 'febre', 'secr', 'verm', 'dor'] },
+{ id: 'mordedura', cat: 'pele', l: 'Mordedura de animal', d: 'Antibiótico profilático', rx: [['amoxclav', { dias: 5, alt: ['smx', 'clinda'] }], 'dip'], ori: ['ferida', 'curat', 'antib', 'vacina', 'animal', 'febre', 'secr', 'verm', 'dor'] },
 { id: 'unha', cat: 'pele', l: 'Unha encravada', d: 'Após cantoplastia ou drenagem', rx: ['dip', 'ibu'], ori: ['elevar', 'calcado', 'curat', 'molho', 'unha', 'febre', 'secr', 'dor'] },
 { id: 'queim', cat: 'pele', l: 'Queimadura pequena', d: '1º ou 2º grau superficial', rx: ['sulfa', 'dip'], ori: ['bolhas', 'curat', 'sol', 'febre', 'secr', 'dor'] },
 
