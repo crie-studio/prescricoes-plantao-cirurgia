@@ -116,6 +116,5 @@ const CLASSES = [
   { id: 'proc', l: 'Proctologia', m: ['banho', 'dios', 'polic', 'lido', 'dilt'] },
   { id: 'pele', l: 'Pele e feridas', m: ['sulfa', 'neob'] }
 ];
-const CORE = ['dor', 'aine', 'opi', 'atb']; /* sempre visíveis */
 
 const ALLERGIES = [['dip', 'Dipirona'], ['aine', 'Anti-inflamatório'], ['pen', 'Penicilina'], ['sulfa', 'Sulfa']];

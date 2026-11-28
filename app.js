@@ -166,12 +166,13 @@ function classBlock(c) {
       const b = apBlock(it.m, a), on = it.ap === a.id;
       return `<button class="ap${on ? ' on' : ''}" data-m="${it.m}" data-ap="${a.id}" ${b ? 'disabled' : ''} aria-pressed="${on}">${esc(a.l)}${a.sus === true ? ' <span class="sus yes">SUS</span>' : ''}</button>`;
     }).join('')}</div>`).join('');
-  return `<div class="cls"><p class="cls-l">${esc(c.l)}<span>${c.one ? 'um por vez: tocar em outro troca' : 'pode marcar mais de um'}</span></p>
+  return `<div class="cls"><p class="cls-l">${esc(c.l)}</p>
     <div class="chips">${chips}</div>${aps}</div>`;
 }
 function resultView() {
   const q = S.q, cat = (CATS.find(c => c[0] === q.cat) || [])[1] || '';
-  const base = new Set(CORE.concat(q.rx.map(r => CLS[r.m].id), S.sel.map(it => CLS[it.m].id)));
+  /* só as classes que o quadro usa (ou que já têm remédio marcado); o resto fica em "Mostrar outras classes" */
+  const base = new Set(q.rx.map(r => CLS[r.m].id).concat(S.sel.map(it => CLS[it.m].id)));
   const vis = CLASSES.filter(c => S.more || base.has(c.id)), hidden = CLASSES.length - vis.length;
   const n = S.sel.length;
   return `<div class="res">
@@ -186,9 +187,9 @@ function resultView() {
 
     <section class="box"><div class="box-h"><h2 class="box-l">Remédios</h2>
       <button class="chip pref${S.sus ? ' on' : ''}" data-act="sus" aria-pressed="${S.sus}">Preferir versão do SUS</button></div>
-      <p class="legend">${susTag(true)} está na lista nacional do SUS (RENAME 2024); a farmácia de cada município pode não ter. ${susTag(false)} o paciente compra.</p>
+      <p class="legend">Toque para incluir, tirar ou trocar pelo similar. ${susTag(true)} = lista do SUS (RENAME 2024).</p>
       ${vis.map(classBlock).join('')}
-      ${hidden || S.more ? `<button class="more" data-act="more">${S.more ? 'Mostrar menos classes' : `Mostrar outras classes (${hidden})`}</button>` : ''}
+      ${hidden || S.more ? `<button class="more" data-act="more">${S.more ? 'Esconder outras classes' : `+ Outras classes de remédio (${hidden})`}</button>` : ''}
     </section>
 
     <section class="box out-box"><div class="box-h"><h2 class="box-l">Texto da receita</h2>
